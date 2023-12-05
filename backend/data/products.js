@@ -1,7 +1,8 @@
 const products = [
   {
-    _id: "101",
+    _id: 101,
     name: "Compact Camera",
+    description: "This is a compact camera.",
     category: "Electronics",
     price: 199.99,
     image: "/images/airpods.jpg",
@@ -10,8 +11,9 @@ const products = [
     countInStock: 2,
   },
   {
-    _id: "102",
+    _id: 102,
     name: "playstation 5",
+    description: "this is playstation 5 console",
     category: "Electronics",
     price: 199.99,
     image: "/images/playstation.jpg",
@@ -20,8 +22,9 @@ const products = [
     countInStock: 5,
   },
   {
-    _id: "103",
+    _id: 103,
     name: "Compact Camera pro",
+    description: "This is a compact camera pro",
     category: "Electronics",
     price: 199.99,
     image: "/images/phone.jpg",
@@ -30,8 +33,9 @@ const products = [
     countInStock: 0,
   },
   {
-    _id: "104",
+    _id: 104,
     name: "Compact Camera x",
+    description: "This is a compact camera x",
     category: "Electronics",
     price: 199.99,
     image: "/images/camera.jpg",
@@ -41,4 +45,4 @@ const products = [
   },
 ];
 
-module.exports = products;
+export default products;
