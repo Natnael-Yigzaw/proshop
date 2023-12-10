@@ -1,8 +1,10 @@
 import express from "express";
 import dotenv from "dotenv";
 import dbConnection from "./config/db.js";
-import productRoute from "./routes/productsRoute.js";
+import productRoutes from "./routes/productsRoute.js";
+import userRoutes from "./routes/usersRoute.js";
 import { notFound, errorHandler } from "./middlewares/errorMiddleware.js";
+import cookieParser from "cookie-parser";
 
 // Load environment variables
 dotenv.config();
@@ -15,9 +17,13 @@ const app = express();
 
 // Middleware to parse incoming JSON data
 app.use(express.json());
+// Middleware to parse incoming URL-encoded data
+app.use(express.urlencoded({ extended: true }));
+// Middleware to parse cookies
+app.use(cookieParser());
 
-// Route for products API
-app.use("/api/products", productRoute);
+app.use("/api/products", productRoutes);
+app.use("/api/users", userRoutes);
 
 // Middleware for handling 404 errors (Not Found)
 app.use(notFound);
