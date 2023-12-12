@@ -4,6 +4,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import FormContainer from "../components/FormContainer";
 import { saveShippingAddress } from "../slices/cartSlice";
+import CheckoutSteps from "../components/CheckoutSteps";
 
 const ShippingScreen = () => {
   const cart = useSelector((state) => state.cart);
@@ -27,7 +28,8 @@ const ShippingScreen = () => {
 
   return (
     <FormContainer>
-      <h1>Shipping</h1>
+      <CheckoutSteps step1 step2 />
+      <h2>Shipping</h2>
       <Form onSubmit={submitHandler}>
         <Form.Group controlId="address" className="my-1">
           <Form.Label>Address</Form.Label>
@@ -47,7 +49,7 @@ const ShippingScreen = () => {
             onChange={(e) => setCity(e.target.value)}
           />
         </Form.Group>
-        <Form.Group className="my-2" controlId="postalCode">
+        <Form.Group className="my-1" controlId="postalCode">
           <Form.Label>Postal Code</Form.Label>
           <Form.Control
             type="text"
