@@ -3,6 +3,7 @@ import dotenv from "dotenv";
 import dbConnection from "./config/db.js";
 import productRoutes from "./routes/productsRoute.js";
 import userRoutes from "./routes/usersRoute.js";
+import orderRoutes from "./routes/orderRoute.js";
 import { notFound, errorHandler } from "./middlewares/errorMiddleware.js";
 import cookieParser from "cookie-parser";
 
@@ -12,7 +13,6 @@ dotenv.config();
 // Connect to the database
 dbConnection();
 
-// Create an Express application
 const app = express();
 
 // Middleware to parse incoming JSON data
@@ -24,6 +24,7 @@ app.use(cookieParser());
 
 app.use("/api/products", productRoutes);
 app.use("/api/users", userRoutes);
+app.use("/api/orders", orderRoutes);
 
 // Middleware for handling 404 errors (Not Found)
 app.use(notFound);
