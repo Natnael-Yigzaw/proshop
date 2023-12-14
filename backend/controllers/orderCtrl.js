@@ -6,7 +6,7 @@ import asyncHandler from "express-async-handler";
 // @access Private
 const addOrderItems = asyncHandler(async (req, res) => {
   const {
-    orderItem,
+    orderItems,
     shippingAddress,
     paymentMethod,
     itemsPrice,
@@ -15,12 +15,12 @@ const addOrderItems = asyncHandler(async (req, res) => {
     totalPrice,
   } = req.body;
 
-  if (orderItem && orderItem.length === 0) {
+  if (orderItems && orderItems.length === 0) {
     res.status(400);
     throw new Error("No order items");
   } else {
-    const order = await Order.create({
-      orderItem: orderItem.map((x) => ({
+    const order = new Order({
+      orderItems: orderItems.map((x) => ({
         ...x,
         product: x._id,
         _id: undefined,
@@ -35,6 +35,7 @@ const addOrderItems = asyncHandler(async (req, res) => {
     });
 
     const createdOrder = await order.save();
+
     res.status(201).json(createdOrder);
   }
 });
@@ -45,7 +46,7 @@ const addOrderItems = asyncHandler(async (req, res) => {
 const getMyOrders = asyncHandler(async (req, res) => {
   const orders = await Order.find({ user: req.user._id });
   if (orders) {
-    res.status(200).json(orders);
+    res.json(orders);
   } else {
     res.status(404);
     throw new Error("Orders not found");
@@ -61,7 +62,7 @@ const getOrderById = asyncHandler(async (req, res) => {
     "name email"
   );
   if (order) {
-    res.status(200).json(order);
+    res.json(order);
   } else {
     res.status(404);
     throw new Error("Order not found");

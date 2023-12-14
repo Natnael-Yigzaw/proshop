@@ -1,21 +1,21 @@
+import bcrypt from "bcryptjs";
+
 const users = [
   {
     name: "admin",
-    email: "admin@example.com",
-    password: "12345",
+    email: "admin@email.com",
+    password: bcrypt.hashSync("123456", 10),
     isAdmin: true,
   },
   {
-    name: "nati",
-    email: "nati@example.com",
-    password: "12345",
-    isAdmin: false,
+    name: "user1",
+    email: "user1@email.com",
+    password: bcrypt.hashSync("123456", 10),
   },
   {
-    name: "mick",
-    email: "mick@example.com",
-    password: "12345",
-    isAdmin: false,
+    name: "user2",
+    email: "user2@example.com",
+    password: bcrypt.hashSync("123456", 10),
   },
 ];
 
