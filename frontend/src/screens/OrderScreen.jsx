@@ -58,11 +58,11 @@ const OrderScreen = () => {
 
             <ListGroup.Item>
               <h4>Order Items</h4>
-              {order.orderItem.length === 0 ? (
+              {order.orderItems.length === 0 ? (
                 <Message>Order is empty</Message>
               ) : (
                 <ListGroup variant="flush">
-                  {order.orderItem.map((item, index) => (
+                  {order.orderItems.map((item, index) => (
                     <ListGroup.Item key={index}>
                       <Row>
                         <Col md={1}>
@@ -98,7 +98,7 @@ const OrderScreen = () => {
               <ListGroup.Item>
                 <Row>
                   <Col>Items:</Col>
-                  <Col>${order.itemPrice}</Col>
+                  <Col>${order.itemsPrice}</Col>
                 </Row>
 
                 <Row>
