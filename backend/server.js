@@ -28,7 +28,7 @@ app.use("/api/orders", orderRoutes);
 
 app.get("/api/config/paypal", (req, res) =>
   res.send({
-    clientID: process.env.PAYPAL_CLIENT_ID,
+    clientId: process.env.PAYPAL_CLIENT_ID,
   })
 );
 
