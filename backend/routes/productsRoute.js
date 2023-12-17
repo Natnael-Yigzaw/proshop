@@ -1,9 +1,14 @@
 import express from "express";
-import { getProducts, getProductById } from "../controllers/productsCtrl.js";
+import {
+  getProducts,
+  getProductById,
+  createProduct,
+} from "../controllers/productsCtrl.js";
+import { protect, admin } from "../middlewares/authMiddleware.js";
 
 const router = express.Router();
 
-router.route("/").get(getProducts);
+router.route("/").get(getProducts).post(protect, admin, createProduct);
 router.route("/:id").get(getProductById);
 
 export default router;
