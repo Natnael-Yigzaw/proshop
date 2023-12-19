@@ -1,9 +1,11 @@
+import path from "path";
 import express from "express";
 import dotenv from "dotenv";
 import dbConnection from "./config/db.js";
 import productRoutes from "./routes/productsRoute.js";
 import userRoutes from "./routes/usersRoute.js";
 import orderRoutes from "./routes/orderRoute.js";
+import uploadRoutes from "./routes/uploadRoute.js";
 import { notFound, errorHandler } from "./middlewares/errorMiddleware.js";
 import cookieParser from "cookie-parser";
 
@@ -25,12 +27,16 @@ app.use(cookieParser());
 app.use("/api/products", productRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/orders", orderRoutes);
+app.use("/api/upload", uploadRoutes);
 
 app.get("/api/config/paypal", (req, res) =>
   res.send({
     clientId: process.env.PAYPAL_CLIENT_ID,
   })
 );
+
+const _dirname = path.resolve();
+app.use("/uploads", express.static(path.join(_dirname, "/uploads")));
 
 // Middleware for handling 404 errors (Not Found)
 app.use(notFound);
