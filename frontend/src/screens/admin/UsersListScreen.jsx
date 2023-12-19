@@ -62,7 +62,7 @@ const UsersListScreen = () => {
                   )}
                 </td>
                 <td>
-                  <LinkContainer to={`admin/user/${user._id}/edit`}>
+                  <LinkContainer to={`/admin/user/${user._id}/edit`}>
                     <Button className="btn-sm btn-warning mx-2">
                       <FaEdit /> Edit
                     </Button>
