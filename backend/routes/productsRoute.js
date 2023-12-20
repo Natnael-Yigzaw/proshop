@@ -6,12 +6,14 @@ import {
   updateProduct,
   deleteProduct,
   createProductReview,
+  getTopRatedProducts,
 } from "../controllers/productsCtrl.js";
 import { protect, admin } from "../middlewares/authMiddleware.js";
 
 const router = express.Router();
 
 router.route("/").get(getProducts).post(protect, admin, createProduct);
+router.route("/top").get(getTopRatedProducts);
 router
   .route("/:id")
   .get(getProductById)
