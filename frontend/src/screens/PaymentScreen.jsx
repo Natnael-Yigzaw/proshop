@@ -1,7 +1,14 @@
 import React, { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
-import { Form, Button, Col } from "react-bootstrap";
+import {
+  Typography,
+  FormControl,
+  Radio,
+  RadioGroup,
+  FormControlLabel,
+  Button,
+} from "@mui/material";
 import FormContainer from "../components/FormContainer";
 import CheckoutSteps from "../components/CheckoutSteps";
 import { savePaymentMethod } from "../slices/cartSlice";
@@ -30,27 +37,38 @@ const PaymentScreen = () => {
   return (
     <FormContainer>
       <CheckoutSteps step1 step2 step3 />
-      <h2>Payment Method</h2>
-      <Form onSubmit={submitHandler}>
-        <Form.Group>
-          <Form.Label as="legend">Select Method</Form.Label>
-          <Col sm={10}>
-            <Form.Check
-              type="radio"
-              className="my-2"
-              label="PayPal or Credit Card"
-              id="PayPal"
-              name="paymentMethod"
+      <Typography variant="h5" mb={2}>
+        Payment Method
+      </Typography>
+      <form onSubmit={submitHandler}>
+        <FormControl component="fieldset">
+          <RadioGroup
+            aria-label="paymentMethod"
+            name="paymentMethod"
+            value={paymentMethod}
+            onChange={(e) => setPaymentMethod(e.target.value)}
+          >
+            <FormControlLabel
               value="PayPal"
-              checked
-              onChange={(e) => setPaymentMethod(e.target.value)}
+              control={<Radio color="error" />}
+              label="PayPal"
             />
-          </Col>
-        </Form.Group>
-        <Button type="submit" variant="primary">
+          </RadioGroup>
+        </FormControl>
+        <Button
+          type="submit"
+          variant="contained"
+          sx={{
+            ml: 20,
+            backgroundColor: "#D84315",
+            "&:hover": {
+              backgroundColor: "#D84315",
+            },
+          }}
+        >
           Continue
         </Button>
-      </Form>
+      </form>
     </FormContainer>
   );
 };

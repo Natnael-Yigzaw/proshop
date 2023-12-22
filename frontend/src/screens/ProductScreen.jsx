@@ -1,6 +1,5 @@
 import React, { useState } from "react";
-import { useParams, useNavigate } from "react-router-dom";
-import { Link } from "react-router-dom";
+import { useParams, useNavigate, Link } from "react-router-dom";
 import {
   Form,
   Row,
@@ -10,6 +9,8 @@ import {
   Card,
   Button,
   ListGroupItem,
+  Tab,
+  Tabs,
 } from "react-bootstrap";
 import { useDispatch, useSelector } from "react-redux";
 import Rating from "../components/Rating";
@@ -31,6 +32,7 @@ const ProductScreen = () => {
   const [qty, setQty] = useState(1);
   const [rating, setRating] = useState(0);
   const [comment, setComment] = useState("");
+  const [activeTab, setActiveTab] = useState("description");
 
   const {
     data: product,
@@ -90,14 +92,19 @@ const ProductScreen = () => {
                 </ListGroup.Item>
                 <ListGroupItem>
                   <Rating
-                    value={product.rating}
+                    value={`${product.rating}`}
                     text={`${product.numReviews} reviews`}
                   />
                 </ListGroupItem>
-                <ListGroupItem>Price : ${product.price}</ListGroupItem>
+                <ListGroupItem>Price: ${product.price}</ListGroupItem>
+                <ListGroupItem>
+                  <Row>
+                    <Col>Brand: {product.brand}</Col>
+                  </Row>
+                </ListGroupItem>
                 <ListGroup.Item>
                   <Row>
-                    <Col>Description: {product.description}</Col>
+                    <Col>Category: {product.category}</Col>
                   </Row>
                 </ListGroup.Item>
               </ListGroup>
@@ -107,20 +114,15 @@ const ProductScreen = () => {
                 <ListGroup variant="flush">
                   <ListGroup.Item>
                     <Row>
-                      <Col>Price:</Col>
-                    </Row>
-                    <Row>
                       <Col>
-                        <strong>${product.price}</strong>
+                        Price: <strong>${product.price}</strong>
                       </Col>
                     </Row>
                   </ListGroup.Item>
                   <ListGroup.Item>
                     <Row>
-                      <Col>Status:</Col>
-                    </Row>
-                    <Row>
                       <Col>
+                        Status:{" "}
                         <strong>
                           {product.countInStock > 0
                             ? "In stock"
@@ -132,7 +134,7 @@ const ProductScreen = () => {
                   {product.countInStock > 0 && (
                     <ListGroup.Item>
                       <Row>
-                        <Col>Qty:</Col>
+                        <Col>Quantity:</Col>
                         <Col>
                           <Form.Control
                             as="select"
@@ -152,12 +154,12 @@ const ProductScreen = () => {
                     </ListGroup.Item>
                   )}
 
-                  <ListGroupItem>
+                  <ListGroupItem className="d-grid">
                     <Button
-                      className="btn-block"
                       type="button"
                       disabled={product.countInStock === 0}
                       onClick={addToCartHandler}
+                      style={{ backgroundColor: "#D84315", border: "none" }}
                     >
                       Add To Cart
                     </Button>
@@ -166,65 +168,98 @@ const ProductScreen = () => {
               </Card>
             </Col>
           </Row>
-          <Row className="review">
-            <Col md={6}>
-              <h2>Reviews</h2>
-              {product.reviews.length === 0 && <Message>No Reviews</Message>}
-              <ListGroup variant="flush">
-                {product.reviews.map((review) => (
-                  <ListGroup.Item key={review._id}>
-                    <strong>{review.name}</strong>
-                    <Rating value={review.rating} />
-                    <p>{review.createdAt.substring(0, 10)} </p>
-                    <p>{review.comment}</p>
+          <Tabs
+            activeKey={activeTab}
+            onSelect={(k) => setActiveTab(k)}
+            id="product-tabs"
+            className="mt-3"
+          >
+            <Tab eventKey="description" title="Description">
+              <Row>
+                <Col md={6}>
+                  <ListGroup.Item>
+                    <Row className="mt-3">
+                      <Col>
+                        <h4>Specification</h4>
+                        <p>Brand: {product.brand}</p>
+                        <p>Description: {product.description}</p>
+                      </Col>
+                    </Row>
                   </ListGroup.Item>
-                ))}
-                <ListGroup.Item>
-                  <h2>Write a customer review</h2>
-                  {loadingProductReview && <Loader />}
-                  {userInfo ? (
-                    <Form onSubmit={submitHandler}>
-                      <Form.Group controlId="rating" className="my-2">
-                        <Form.Label>Rating</Form.Label>
-                        <Form.Control
-                          as="select"
-                          value={rating}
-                          onChange={(e) => setRating(Number(e.target.value))}
-                        >
-                          <option value="">Select...</option>
-                          <option value="1">1 - Poor</option>
-                          <option value="2">2 - Fair</option>
-                          <option value="3">3 - Good</option>
-                          <option value="4">4 - Very good</option>
-                          <option value="5">5 - Excellent</option>
-                        </Form.Control>
-                      </Form.Group>
-                      <Form.Group controlId="comment">
-                        <Form.Label>Comment</Form.Label>
-                        <Form.Control
-                          as="textarea"
-                          rows="3"
-                          value={comment}
-                          onChange={(e) => setComment(e.target.value)}
-                        ></Form.Control>
-                      </Form.Group>
-                      <Button
-                        type="submit"
-                        variant="primary"
-                        disabled={loadingProductReview}
-                      >
-                        Submit
-                      </Button>
-                    </Form>
-                  ) : (
-                    <Message>
-                      Please <Link to="/login">Sign In</Link> to write a review{" "}
-                    </Message>
+                </Col>
+              </Row>
+            </Tab>
+            <Tab eventKey="reviews" title="Reviews">
+              <Row className="review">
+                <Col md={6}>
+                  {product.reviews.length === 0 && (
+                    <Message>No Reviews Yet</Message>
                   )}
-                </ListGroup.Item>
-              </ListGroup>
-            </Col>
-          </Row>
+                  <ListGroup variant="flush">
+                    {product.reviews.map((review) => (
+                      <ListGroup.Item key={review._id}>
+                        <strong>{review.name}</strong>
+                        <Rating value={review.rating} />
+                        <p>{review.createdAt.substring(0, 10)} </p>
+                        <p>{review.comment}</p>
+                      </ListGroup.Item>
+                    ))}
+                    <ListGroup.Item>
+                      <h4>Write a Review for this product</h4>
+                      {loadingProductReview && <Loader />}
+                      {userInfo ? (
+                        <Form onSubmit={submitHandler}>
+                          <Form.Group controlId="rating" className="my-2">
+                            <Form.Label>Rating</Form.Label>
+                            <Form.Control
+                              as="select"
+                              value={rating}
+                              onChange={(e) =>
+                                setRating(Number(e.target.value))
+                              }
+                            >
+                              <option value="">Select...</option>
+                              <option value="1">1 - Poor</option>
+                              <option value="2">2 - Fair</option>
+                              <option value="3">3 - Good</option>
+                              <option value="4">4 - Very good</option>
+                              <option value="5">5 - Excellent</option>
+                            </Form.Control>
+                          </Form.Group>
+                          <Form.Group controlId="comment">
+                            <Form.Label>Comment</Form.Label>
+                            <Form.Control
+                              as="textarea"
+                              placeholder="write a review here..."
+                              rows="3"
+                              value={comment}
+                              onChange={(e) => setComment(e.target.value)}
+                            ></Form.Control>
+                          </Form.Group>
+                          <Button
+                            type="submit"
+                            variant="primary"
+                            disabled={loadingProductReview}
+                            style={{
+                              backgroundColor: "#D84315",
+                              border: "none",
+                            }}
+                          >
+                            Submit
+                          </Button>
+                        </Form>
+                      ) : (
+                        <Message>
+                          Please <Link to="/login">Sign In</Link> to write a
+                          review{" "}
+                        </Message>
+                      )}
+                    </ListGroup.Item>
+                  </ListGroup>
+                </Col>
+              </Row>
+            </Tab>
+          </Tabs>
         </>
       )}
     </>

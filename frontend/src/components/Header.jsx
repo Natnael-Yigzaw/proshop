@@ -1,97 +1,187 @@
-import React from "react";
-import { useNavigate } from "react-router-dom";
-import { Badge, Navbar, Nav, Container, NavDropdown } from "react-bootstrap";
-import { FaShoppingCart, FaUser } from "react-icons/fa";
-import { LinkContainer } from "react-router-bootstrap";
+import React, { useState } from "react";
+import {
+  AppBar,
+  Toolbar,
+  IconButton,
+  Badge,
+  Container,
+  Button,
+  Menu,
+  MenuItem,
+  Grid,
+  Tooltip,
+} from "@mui/material";
+import { ShoppingCart, AccountCircle } from "@mui/icons-material";
+import AdminPanelSettingsIcon from "@mui/icons-material/AdminPanelSettings";
+import { Link, useNavigate } from "react-router-dom";
+import SearchBox from "../components/SearchBox";
+import logo from "../assets/styles/logo.png";
 import { useSelector, useDispatch } from "react-redux";
 import { useLogoutMutation } from "../slices/usersApiSlice";
 import { logout } from "../slices/authSlice";
-import SearchBox from "../components/SearchBox";
-import logo from "../assets/styles/logo.png";
 
 const Header = () => {
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
   const { cartItems } = useSelector((state) => state.cart);
   const { userInfo } = useSelector((state) => state.auth);
 
-  const dispatch = useDispatch();
-  const navigate = useNavigate();
-
   const [logoutApiCall] = useLogoutMutation();
+  const [anchorEl, setAnchorEl] = useState(null);
+  const [adminMenuAnchorEl, setAdminMenuAnchorEl] = useState(null);
+
+  const handleMenu = (event) => {
+    setAnchorEl(event.currentTarget);
+  };
+
+  const handleAdminMenu = (event) => {
+    setAdminMenuAnchorEl(event.currentTarget);
+  };
+
+  const handleClose = () => {
+    setAnchorEl(null);
+    setAdminMenuAnchorEl(null);
+  };
 
   const logoutHandler = async () => {
     try {
       await logoutApiCall().unwrap();
       dispatch(logout());
       navigate("/login");
+      handleClose();
     } catch (err) {
-      console.log(err);
+      console.error("Logout error:", err);
     }
   };
 
-  return (
-    <header>
-      <Navbar bg="dark" variant="dark" expand="md" collapseOnSelect>
-        <Container>
-          <LinkContainer to="/">
-            <Navbar.Brand>
-              <img src={logo} alt="ProShop" />
-              ProShop
-            </Navbar.Brand>
-          </LinkContainer>
+  const renderUserMenu = () => (
+    <>
+      <Tooltip title={userInfo.name}>
+        <IconButton
+          onClick={handleMenu}
+          sx={{ backgroundColor: "#E0E0E0", margin: "0 15px" }}
+          aria-haspopup="true"
+          aria-controls="menu-appbar"
+        >
+          <AccountCircle />
+        </IconButton>
+      </Tooltip>
+      <Menu
+        id="menu-appbar"
+        anchorEl={anchorEl}
+        anchorOrigin={{
+          vertical: "top",
+          horizontal: "right",
+        }}
+        keepMounted
+        transformOrigin={{
+          vertical: "top",
+          horizontal: "right",
+        }}
+        open={Boolean(anchorEl)}
+        onClose={handleClose}
+      >
+        <MenuItem onClick={handleClose}>
+          <Link to="/profile" style={{ textDecoration: "none" }}>
+            Profile
+          </Link>
+        </MenuItem>
+        <MenuItem onClick={logoutHandler}>Logout</MenuItem>
+      </Menu>
+    </>
+  );
 
-          <Navbar.Toggle aria-controls="basic-navbar-nav" />
-          <Navbar.Collapse id="basic-navbar-nav">
-            <Nav className="ms-auto">
+  const renderAdminMenu = () => (
+    <>
+      <Tooltip title="Admin">
+        <IconButton
+          onClick={handleAdminMenu}
+          sx={{ backgroundColor: "#E0E0E0" }}
+        >
+          <AdminPanelSettingsIcon />
+        </IconButton>
+      </Tooltip>
+      <Menu
+        id="admin-menu"
+        anchorEl={adminMenuAnchorEl}
+        anchorOrigin={{
+          vertical: "top",
+          horizontal: "right",
+        }}
+        keepMounted
+        transformOrigin={{
+          vertical: "top",
+          horizontal: "right",
+        }}
+        open={Boolean(adminMenuAnchorEl)}
+        onClose={handleClose}
+      >
+        <MenuItem onClick={handleClose}>
+          <Link to="/admin/productlist" style={{ textDecoration: "none" }}>
+            Products
+          </Link>
+        </MenuItem>
+        <MenuItem onClick={handleClose}>
+          <Link to="/admin/orderlist" style={{ textDecoration: "none" }}>
+            Orders
+          </Link>
+        </MenuItem>
+        <MenuItem onClick={handleClose}>
+          <Link to="/admin/userlist" style={{ textDecoration: "none" }}>
+            Users
+          </Link>
+        </MenuItem>
+      </Menu>
+    </>
+  );
+
+  return (
+    <AppBar position="sticky" sx={{ backgroundColor: "#FAFAFA" }}>
+      <Container>
+        <Toolbar>
+          <Grid container alignItems="center">
+            <Grid item>
+              <Link to="/" style={{ textDecoration: "none" }}>
+                <img src={logo} alt="ProShop" style={{ height: "80px" }} />
+              </Link>
+            </Grid>
+
+            <Grid item style={{ flexGrow: 1 }}>
               <SearchBox />
-              {/* <LinkContainer to="/">
-                <Nav.Link>
-                  <FaHome /> Home
-                </Nav.Link>
-              </LinkContainer> */}
-              <LinkContainer to="/cart">
-                <Nav.Link>
-                  <FaShoppingCart /> Cart
-                  {cartItems.length > 0 && (
-                    <Badge pill bg="success" style={{ marginLeft: "5px" }}>
-                      {cartItems.reduce((a, c) => a + parseInt(c.qty, 10), 0)}
-                    </Badge>
-                  )}
-                </Nav.Link>
-              </LinkContainer>
+            </Grid>
+
+            <Grid item>
+              <Tooltip title="Shopping Cart" arrow>
+                <IconButton
+                  component={Link}
+                  to="/cart"
+                  sx={{ backgroundColor: "#E0E0E0", margin: "0 5px" }}
+                >
+                  <Badge badgeContent={cartItems.length} color="error">
+                    <ShoppingCart />
+                  </Badge>
+                </IconButton>
+              </Tooltip>
+
               {userInfo ? (
-                <NavDropdown title={userInfo.name} id="username">
-                  <LinkContainer to="/profile">
-                    <NavDropdown.Item>Profile</NavDropdown.Item>
-                  </LinkContainer>
-                  <NavDropdown.Item onClick={logoutHandler}>
-                    Logout
-                  </NavDropdown.Item>
-                </NavDropdown>
+                renderUserMenu()
               ) : (
-                <LinkContainer to="/login">
-                  <Nav.Link>
-                    <FaUser /> Sign In
-                  </Nav.Link>
-                </LinkContainer>
+                <Button
+                  variant="contained"
+                  component={Link}
+                  to="/login"
+                  sx={{ backgroundColor: "#37474F", margin: "0 15px" }}
+                >
+                  Sign In
+                </Button>
               )}
-              {userInfo && userInfo.isAdmin && (
-                <NavDropdown title="Admin" id="adminmenu">
-                  <LinkContainer to="/admin/productlist">
-                    <NavDropdown.Item>Products</NavDropdown.Item>
-                  </LinkContainer>
-                  <LinkContainer to="/admin/userlist">
-                    <NavDropdown.Item>Users</NavDropdown.Item>
-                  </LinkContainer>
-                  <LinkContainer to="/admin/orderlist">
-                    <NavDropdown.Item>Orders</NavDropdown.Item>
-                  </LinkContainer>
-                </NavDropdown>
-              )}
-            </Nav>
-          </Navbar.Collapse>
-        </Container>
-      </Navbar>
-    </header>
+
+              {userInfo && userInfo.isAdmin && renderAdminMenu()}
+            </Grid>
+          </Grid>
+        </Toolbar>
+      </Container>
+    </AppBar>
   );
 };
 

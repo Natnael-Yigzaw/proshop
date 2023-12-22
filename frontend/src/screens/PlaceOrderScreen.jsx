@@ -3,6 +3,9 @@ import { useNavigate, Link } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { Row, Col, ListGroup, Image, Card, Button } from "react-bootstrap";
 import { toast } from "react-toastify";
+import LocationOnIcon from "@mui/icons-material/LocationOn";
+import PaymentIcon from "@mui/icons-material/Payment";
+import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
 import CheckoutSteps from "../components/CheckoutSteps";
 import Message from "../components/Message";
 import Loader from "../components/Loader";
@@ -49,21 +52,19 @@ const PlaceOrderScreen = () => {
         <Col md={8}>
           <ListGroup variant="flush">
             <ListGroup.Item>
-              {/* <h3>Shipping</h3> */}
               <p>
-                <strong>Shipping Address: </strong>
+                <LocationOnIcon /> <strong>Shipping Address: </strong>
                 {cart.shippingAddress.address}, {cart.shippingAddress.city},{" "}
                 {cart.shippingAddress.country}
               </p>
             </ListGroup.Item>
 
             <ListGroup.Item>
-              {/* <h3>Payment Method</h3> */}
               {cart?.paymentMethod ? (
                 <div>
                   {Object.entries(cart.paymentMethod).map(([key, value]) => (
                     <div key={key}>
-                      <strong>Payment Method:</strong> {value}
+                      <PaymentIcon /> <strong>Payment Method:</strong> {value}
                     </div>
                   ))}
                 </div>
@@ -73,7 +74,7 @@ const PlaceOrderScreen = () => {
             </ListGroup.Item>
 
             <ListGroup.Item>
-              <h5>Order Items</h5>
+              <ShoppingCartIcon /> <strong>My Orders:</strong>
               {cart.cartItems.length === 0 ? (
                 <Message>Your cart is empty</Message>
               ) : (
@@ -90,7 +91,10 @@ const PlaceOrderScreen = () => {
                           />
                         </Col>
                         <Col>
-                          <Link to={`/product/${item.product}`}>
+                          <Link
+                            to={`/product/${item.product}`}
+                            style={{ textDecoration: "none" }}
+                          >
                             {item.name}
                           </Link>
                         </Col>
@@ -110,41 +114,50 @@ const PlaceOrderScreen = () => {
           <Card>
             <ListGroup variant="flush">
               <ListGroup.Item>
-                <h3>Order Summery</h3>
+                <h4>Order Summery</h4>
               </ListGroup.Item>
               <ListGroup.Item>
                 <Row>
-                  <Col>Items:</Col>
-                  <Col>${cart.itemsPrice}</Col>
+                  <Col>
+                    <strong>Items:</strong>
+                  </Col>
+                  <Col>$ {cart.itemsPrice}</Col>
                 </Row>
               </ListGroup.Item>
               <ListGroup.Item>
                 <Row>
-                  <Col>Shipping:</Col>
-                  <Col>${cart.shippingPrice}</Col>
+                  <Col>
+                    <strong>Shipping:</strong>
+                  </Col>
+                  <Col>$ {cart.shippingPrice}</Col>
                 </Row>
               </ListGroup.Item>
               <ListGroup.Item>
                 <Row>
-                  <Col>Tax:</Col>
-                  <Col>${cart.taxPrice}</Col>
+                  <Col>
+                    <strong>Tax:</strong>
+                  </Col>
+                  <Col>$ {cart.taxPrice}</Col>
                 </Row>
               </ListGroup.Item>
               <ListGroup.Item>
                 <Row>
-                  <Col>Total:</Col>
-                  <Col>${cart.totalPrice}</Col>
+                  <Col>
+                    <strong>Total:</strong>
+                  </Col>
+                  <Col>$ {cart.totalPrice}</Col>
                 </Row>
               </ListGroup.Item>
               <ListGroup.Item>
                 {error && <Message variant="danger">{error}</Message>}
               </ListGroup.Item>
-              <ListGroup.Item>
+              <ListGroup.Item className="d-grid">
                 <Button
                   type="button"
-                  className="btn-block"
+                  className="btn"
                   disabled={cart.cartItems.length === 0}
                   onClick={placeOrderHandler}
+                  style={{ backgroundColor: "#D84315", border: "none" }}
                 >
                   Place Order
                 </Button>
