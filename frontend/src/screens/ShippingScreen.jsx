@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Form, Button } from "react-bootstrap";
+import { Typography, Grid, TextField, Button, MenuItem } from "@mui/material";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import FormContainer from "../components/FormContainer";
@@ -29,52 +29,74 @@ const ShippingScreen = () => {
   return (
     <FormContainer>
       <CheckoutSteps step1 step2 />
-      <h2>Shipping</h2>
-      <Form onSubmit={submitHandler}>
-        <Form.Group controlId="address" className="my-1">
-          <Form.Label>Address</Form.Label>
-          <Form.Control
-            type="text"
-            placeholder="Enter address"
-            value={address}
-            onChange={(e) => setAddress(e.target.value)}
-          ></Form.Control>
-        </Form.Group>
-        <Form.Group controlId="city" className="my-1">
-          <Form.Label>City</Form.Label>
-          <Form.Control
-            type="text"
-            placeholder="Enter City"
-            value={city}
-            onChange={(e) => setCity(e.target.value)}
-          />
-        </Form.Group>
-        <Form.Group className="my-1" controlId="postalCode">
-          <Form.Label>Postal Code</Form.Label>
-          <Form.Control
-            type="text"
-            placeholder="Enter postal code"
-            value={postalCode}
-            required
-            onChange={(e) => setPostalCode(e.target.value)}
-          ></Form.Control>
-        </Form.Group>
-        <Form.Group id="country" className="my-1">
-          <Form.Label>Country</Form.Label>
-          <Form.Select
-            value={country}
-            onChange={(e) => setCountry(e.target.value)}
-          >
-            <option defaultChecked label="Choose..." />
-            <option value="Canada">Canada</option>
-            <option value="USA">USA</option>
-            <option value="Ethiopia">Ethiopia</option>
-          </Form.Select>
-        </Form.Group>
-        <Button variant="primary" type="submit" className="my-2">
-          Continue
-        </Button>
-      </Form>
+      <Typography variant="h5" mb={3}>
+        Shipping Address
+      </Typography>
+      <form onSubmit={submitHandler} style={{ width: "100%" }}>
+        <Grid container spacing={2}>
+          <Grid item xs={12}>
+            <TextField
+              fullWidth
+              label="Address"
+              variant="outlined"
+              type="text"
+              value={address}
+              onChange={(e) => setAddress(e.target.value)}
+            />
+          </Grid>
+          <Grid item xs={12}>
+            <TextField
+              fullWidth
+              label="City"
+              variant="outlined"
+              type="text"
+              value={city}
+              onChange={(e) => setCity(e.target.value)}
+            />
+          </Grid>
+          <Grid item xs={12}>
+            <TextField
+              fullWidth
+              label="Postal Code"
+              variant="outlined"
+              type="text"
+              value={postalCode}
+              onChange={(e) => setPostalCode(e.target.value)}
+            />
+          </Grid>
+          <Grid item xs={12}>
+            <TextField
+              fullWidth
+              label="Country"
+              select
+              variant="outlined"
+              value={country}
+              onChange={(e) => setCountry(e.target.value)}
+            >
+              <MenuItem value="Canada">Canada</MenuItem>
+              <MenuItem value="USA">USA</MenuItem>
+              <MenuItem value="Ethiopia">Ethiopia</MenuItem>
+            </TextField>
+          </Grid>
+
+          <Grid item xs={12}>
+            <Button
+              fullWidth
+              type="submit"
+              variant="contained"
+              sx={{
+                backgroundColor: "#D84315",
+                mt: 2,
+                "&:hover": {
+                  backgroundColor: "#D84315",
+                },
+              }}
+            >
+              Continue
+            </Button>
+          </Grid>
+        </Grid>
+      </form>
     </FormContainer>
   );
 };

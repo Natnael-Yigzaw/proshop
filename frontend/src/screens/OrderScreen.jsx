@@ -4,6 +4,10 @@ import { Row, Col, ListGroup, Image, Button, Card } from "react-bootstrap";
 import { toast } from "react-toastify";
 import { useSelector } from "react-redux";
 import { PayPalButtons, usePayPalScriptReducer } from "@paypal/react-paypal-js";
+import PersonIcon from "@mui/icons-material/Person";
+import EmailIcon from "@mui/icons-material/Email";
+import LocationOnIcon from "@mui/icons-material/LocationOn";
+import PaymentIcon from "@mui/icons-material/Payment";
 import Message from "../components/Message";
 import Loader from "../components/Loader";
 import {
@@ -70,12 +74,6 @@ const OrderScreen = () => {
     });
   }
 
-  // async function onApproveTest() {
-  //   await payOrder({ orderId, details: { payer: {} } });
-  //   refetch();
-  //   toast.success("Order is paid");
-  // }
-
   function onError(err) {
     toast.error(err.message);
   }
@@ -112,21 +110,20 @@ const OrderScreen = () => {
     <Message variant="danger">{error.data.message}</Message>
   ) : (
     <>
-      {/* <h1>Order {order._id}</h1> */}
       <Row>
         <Col md={8}>
           <ListGroup variant="flush">
             <ListGroup.Item>
-              <h4>Shipping</h4>
+              <h4>Shipping Info</h4>
               <p>
-                <strong>Name: </strong>
+                <PersonIcon /> <strong>Name: </strong>
                 {order.user.name}
               </p>
               <p>
-                <strong>Email: </strong> {order.user.email}
+                <EmailIcon /> <strong>Email: </strong> {order.user.email}
               </p>
               <p>
-                <strong>Address: </strong>
+                <LocationOnIcon /> <strong>Address: </strong>
                 {order.shippingAddress.address}, {order.shippingAddress.city},{" "}
                 {order.shippingAddress.country}
               </p>
@@ -142,8 +139,7 @@ const OrderScreen = () => {
             <ListGroup.Item>
               <h4>Payment Method</h4>
               <p>
-                <strong>Method: </strong>
-                {order.paymentMethod}
+                <PaymentIcon /> {order.paymentMethod}
               </p>
               {order.isPaid ? (
                 <Message variant="success">Paid On {order.paidAt}</Message>
@@ -153,7 +149,7 @@ const OrderScreen = () => {
             </ListGroup.Item>
 
             <ListGroup.Item>
-              <h4>Order Items</h4>
+              <h4>My Order</h4>
               {order.orderItems.length === 0 ? (
                 <Message>Order is empty</Message>
               ) : (
@@ -170,12 +166,16 @@ const OrderScreen = () => {
                           />
                         </Col>
                         <Col>
-                          <Link to={`/product/${item.product}`}>
+                          <Link
+                            to={`/product/${item.product}`}
+                            style={{ textDecoration: "none" }}
+                          >
                             {item.name}
                           </Link>
                         </Col>
                         <Col md={4}>
-                          {item.qty} x ${item.price} = ${item.qty * item.price}
+                          {item.qty} x ${item.price} = $
+                          {(item.qty * item.price).toFixed(2)}
                         </Col>
                       </Row>
                     </ListGroup.Item>
@@ -189,28 +189,42 @@ const OrderScreen = () => {
           <Card>
             <ListGroup variant="flush">
               <ListGroup.Item>
-                <h4>Order Summary</h4>
+                <h4>Order Summery</h4>
               </ListGroup.Item>
               <ListGroup.Item>
                 <Row>
-                  <Col>Items:</Col>
-                  <Col>${order.itemsPrice}</Col>
+                  <Col>
+                    <strong>Items:</strong>
+                  </Col>
+                  <Col>$ {order.itemsPrice}</Col>
                 </Row>
-
+              </ListGroup.Item>
+              <ListGroup.Item>
                 <Row>
-                  <Col>Shipping:</Col>
-                  <Col>${order.shippingPrice}</Col>
+                  <Col>
+                    <strong>Shipping:</strong>
+                  </Col>
+                  <Col>$ {order.shippingPrice}</Col>
                 </Row>
-
+              </ListGroup.Item>
+              <ListGroup.Item>
                 <Row>
-                  <Col>Tax:</Col>
-                  <Col>${order.taxPrice}</Col>
+                  <Col>
+                    <strong>Tax:</strong>
+                  </Col>
+                  <Col>$ {order.taxPrice}</Col>
                 </Row>
-
+              </ListGroup.Item>
+              <ListGroup.Item>
                 <Row>
-                  <Col>Total:</Col>
-                  <Col>${order.totalPrice}</Col>
+                  <Col>
+                    <strong>Total:</strong>
+                  </Col>
+                  <Col>$ {order.totalPrice}</Col>
                 </Row>
+              </ListGroup.Item>
+              <ListGroup.Item>
+                {error && <Message variant="danger">{error}</Message>}
               </ListGroup.Item>
               {!order.isPaid && (
                 <ListGroup.Item>
@@ -219,19 +233,11 @@ const OrderScreen = () => {
                     <Loader />
                   ) : (
                     <div>
-                      {/* <Button
-                        onClick={onApproveTest}
-                        style={{ marginBottom: "10px" }}
-                      >
-                        Test Pay Order
-                      </Button> */}
-                      <div>
-                        <PayPalButtons
-                          createOrder={createOrder}
-                          onApprove={onApprove}
-                          onError={onError}
-                        ></PayPalButtons>
-                      </div>
+                      <PayPalButtons
+                        createOrder={createOrder}
+                        onApprove={onApprove}
+                        onError={onError}
+                      ></PayPalButtons>
                     </div>
                   )}
                 </ListGroup.Item>

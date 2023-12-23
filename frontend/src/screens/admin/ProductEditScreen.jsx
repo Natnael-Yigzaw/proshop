@@ -88,7 +88,7 @@ const ProductEditScreen = () => {
         Go Back
       </Link>
       <FormContainer>
-        <h2>Edit Product</h2>
+        <h4>Edit Product</h4>
         {loadingUpdate && <Loader />}
         {isLoading ? (
           <Loader />
@@ -161,7 +161,8 @@ const ProductEditScreen = () => {
             <Form.Group controlId="description" className="my-1">
               <Form.Label>Description</Form.Label>
               <Form.Control
-                type="text"
+                as="textarea"
+                rows={3}
                 placeholder="Enter description"
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
@@ -170,7 +171,11 @@ const ProductEditScreen = () => {
             <Button
               type="submit"
               variant="primary"
-              style={{ marginTop: "1rem" }}
+              style={{
+                marginTop: "1rem",
+                backgroundColor: "#D84315",
+                border: "none",
+              }}
             >
               Update
             </Button>

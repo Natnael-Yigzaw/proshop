@@ -1,16 +1,9 @@
 import React from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Link, useNavigate } from "react-router-dom";
-import {
-  Row,
-  Col,
-  ListGroup,
-  Image,
-  Form,
-  Button,
-  Card,
-} from "react-bootstrap";
-import { FaTrash } from "react-icons/fa";
+import { Row, Col, ListGroup, Image, Form, Card } from "react-bootstrap";
+import { Typography, Button } from "@mui/material";
+import { FaTrash, FaShoppingCart } from "react-icons/fa";
 import Message from "../components/Message";
 import { addToCart, removeFromCart } from "../slices/cartSlice";
 
@@ -36,7 +29,9 @@ const CartScreen = () => {
   return (
     <Row>
       <Col md={8}>
-        <h1 style={{ marginBottom: "20px" }}>Shopping Cart</h1>
+        <Typography variant="h4" mb={2} ml={5}>
+          Shopping Cart
+        </Typography>
         {cartItems.length === 0 ? (
           <Message>
             Your cart is empty <Link to="/">Go Back</Link>
@@ -47,10 +42,25 @@ const CartScreen = () => {
               <ListGroup.Item key={item._id}>
                 <Row>
                   <Col md={2}>
-                    <Image src={item.image} alt={item.name} fluid rounded />
+                    <Image
+                      src={item.image}
+                      alt={item.name}
+                      fluid
+                      rounded
+                      style={{
+                        width: "50px",
+                        height: "50px",
+                        marginLeft: "20px",
+                      }}
+                    />
                   </Col>
                   <Col md={3}>
-                    <Link to={`/product/${item._id}`}>{item.name}</Link>
+                    <Link
+                      to={`/product/${item._id}`}
+                      style={{ textDecoration: "none" }}
+                    >
+                      {item.name}
+                    </Link>
                   </Col>
                   <Col md={2}>
                     <p>${item.price}</p>
@@ -76,7 +86,7 @@ const CartScreen = () => {
                       variant="light"
                       onClick={() => removeFromCartHandler(item._id)}
                     >
-                      <FaTrash />
+                      <FaTrash style={{ height: "20px", width: "20px" }} />
                     </Button>
                   </Col>
                 </Row>
@@ -89,13 +99,13 @@ const CartScreen = () => {
         <Card>
           <ListGroup variant="flush">
             <ListGroup.Item>
-              <h4>
-                Subtotal (
-                {cartItems.reduce((acc, item) => acc + Number(item.qty), 0)})
-                items
-              </h4>
               <h5>
-                $
+                <FaShoppingCart />{" "}
+                {cartItems.reduce((acc, item) => acc + Number(item.qty), 0)}{" "}
+                items
+              </h5>
+              <h5>
+                ${" "}
                 {cartItems
                   .reduce(
                     (acc, item) => parseInt(acc + item.qty * item.price),
@@ -107,9 +117,11 @@ const CartScreen = () => {
             <ListGroup.Item>
               <Button
                 type="button"
-                className="btn-block"
+                variant="contained"
+                fullWidth
                 disabled={cartItems.length === 0}
                 onClick={checkoutHandler}
+                style={{ backgroundColor: "#D84315" }}
               >
                 Proceed To Checkout
               </Button>

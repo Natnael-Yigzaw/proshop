@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
-import { Form, Button, Row, Col } from "react-bootstrap";
+import { Link as RouterLink, useLocation, useNavigate } from "react-router-dom";
+import { Button, TextField, Typography, Grid, Paper } from "@mui/material";
 import { useDispatch, useSelector } from "react-redux";
 import FormContainer from "../components/FormContainer";
 import Loader from "../components/Loader";
@@ -11,6 +11,7 @@ import { toast } from "react-toastify";
 const LoginScreen = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [errors, setErrors] = useState({});
 
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -29,8 +30,31 @@ const LoginScreen = () => {
     }
   }, [userInfo, redirect, navigate]);
 
+  const validateForm = () => {
+    const newErrors = {};
+
+    if (!email.trim()) {
+      newErrors.email = "Email is required";
+    } else if (!/\S+@\S+\.\S+/.test(email)) {
+      newErrors.email = "Invalid email address";
+    }
+
+    if (!password.trim()) {
+      newErrors.password = "Password is required";
+    }
+
+    setErrors(newErrors);
+
+    return Object.keys(newErrors).length === 0;
+  };
+
   const submitHandler = async (e) => {
     e.preventDefault();
+
+    if (!validateForm()) {
+      return;
+    }
+
     try {
       const res = await login({ email, password }).unwrap();
       dispatch(setCredentials({ ...res }));
@@ -39,47 +63,80 @@ const LoginScreen = () => {
       toast.error(err?.data?.message || err.error);
     }
   };
+
   return (
     <FormContainer>
-      <h1>Login</h1>
-
-      <Form onSubmit={submitHandler}>
-        <Form.Group controlId="email" className="my-3">
-          <Form.Label>Email Address</Form.Label>
-          <Form.Control
-            type="email"
-            placeholder="Enter Your Email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-          />
-        </Form.Group>
-        <Form.Group controlId="password" className="my-3">
-          <Form.Label>Password</Form.Label>
-          <Form.Control
-            type="password"
-            placeholder="Enter Your password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-          />
-        </Form.Group>
-        <Button
-          type="submit"
-          variant="primary"
-          className="mt-2"
-          disabled={isLoading}
-        >
+      <Paper
+        elevation={3}
+        sx={{
+          padding: 3,
+          margin: 3,
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+        }}
+      >
+        <Typography variant="h4" mb={4}>
           Login
-        </Button>
-        {isLoading && <Loader />}
-      </Form>
-      <Row className="py-3">
-        <Col>
-          New Customer?{" "}
-          <Link to={redirect ? `/register?redirect=${redirect}` : "/register"}>
-            Register
-          </Link>
-        </Col>
-      </Row>
+        </Typography>
+
+        <form onSubmit={submitHandler} style={{ width: "100%" }}>
+          <Grid container spacing={2}>
+            <Grid item xs={12}>
+              <TextField
+                fullWidth
+                label="Email Address"
+                variant="outlined"
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                error={errors.email ? true : false}
+                helperText={errors.email}
+              />
+            </Grid>
+            <Grid item xs={12}>
+              <TextField
+                fullWidth
+                label="Password"
+                variant="outlined"
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                error={errors.password ? true : false}
+                helperText={errors.password}
+              />
+            </Grid>
+          </Grid>
+
+          <Button
+            type="submit"
+            variant="contained"
+            sx={{
+              mt: 2,
+              mb: 1,
+              backgroundColor: "#37474F",
+              width: "100%",
+              padding: 1,
+            }}
+            disabled={isLoading}
+          >
+            Login
+          </Button>
+        </form>
+
+        <Grid container justifyContent="flex-end" mt={2}>
+          <Typography variant="body3">
+            New Customer?{" "}
+            <RouterLink
+              to={redirect ? `/register?redirect=${redirect}` : "/register"}
+            >
+              Register
+            </RouterLink>
+          </Typography>
+        </Grid>
+      </Paper>
+
+      {isLoading && <Loader />}
     </FormContainer>
   );
 };

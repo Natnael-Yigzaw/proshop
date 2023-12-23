@@ -1,0 +1,36 @@
+.checkout-steps {
+    position: relative;
+  }
+  
+  .step-circle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: #fff;
+    border: 2px solid #ccc;
+    color: #ccc;
+    font-size: 14px;
+    margin-right: 10px;
+  }
+  
+  .step-circle.completed {
+    background-color: #5cb85c;
+    color: #fff;
+    border-color: #4cae4c;
+  }
+  
+  .step-label {
+    display: flex;
+    align-items: center;
+    color: #555;
+    font-weight: 500;
+    text-decoration: none;
+  }
+  
+  .step-label.completed {
+    color: #5cb85c;
+  }
+  
