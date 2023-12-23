@@ -7,7 +7,7 @@ const Product = ({ product }) => {
   return (
     <Card className="my-4">
       <Link to={`/product/${product._id}`}>
-        <Card.Img src={product.image} variant="top" />
+        <Card.Img src={product.image} variant="top" className="product-image" />
       </Link>
       <Card.Body>
         <Link to={`/product/${product._id}`} style={{ textDecoration: "none" }}>
@@ -15,7 +15,7 @@ const Product = ({ product }) => {
             {product.name}
           </Card.Title>
         </Link>
-        <Card.Text as="div">
+        <Card.Text as="div" className="product-rating">
           <Rating
             value={product.rating}
             text={`${product.numReviews} reviews`}
