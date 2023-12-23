@@ -1,13 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Link as RouterLink, useLocation, useNavigate } from "react-router-dom";
-import {
-  Button,
-  TextField,
-  Typography,
-  Grid,
-  Paper,
-  CircularProgress,
-} from "@mui/material";
+import { Button, TextField, Typography, Grid, Paper } from "@mui/material";
 import { useDispatch, useSelector } from "react-redux";
 import FormContainer from "../components/FormContainer";
 import Loader from "../components/Loader";
@@ -20,6 +13,7 @@ const RegisterScreen = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [errors, setErrors] = useState({});
 
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -38,10 +32,36 @@ const RegisterScreen = () => {
     }
   }, [userInfo, redirect, navigate]);
 
+  const validateForm = () => {
+    const newErrors = {};
+
+    if (!name.trim()) {
+      newErrors.name = "Full Name is required";
+    }
+
+    if (!email.trim()) {
+      newErrors.email = "Email is required";
+    } else if (!/\S+@\S+\.\S+/.test(email)) {
+      newErrors.email = "Invalid email address";
+    }
+
+    if (!password.trim()) {
+      newErrors.password = "Password is required";
+    }
+
+    if (password !== confirmPassword) {
+      newErrors.confirmPassword = "Passwords do not match";
+    }
+
+    setErrors(newErrors);
+
+    return Object.keys(newErrors).length === 0;
+  };
+
   const submitHandler = async (e) => {
     e.preventDefault();
-    if (password !== confirmPassword) {
-      toast.error("Passwords do not match");
+
+    if (!validateForm()) {
       return;
     }
 
@@ -79,6 +99,8 @@ const RegisterScreen = () => {
                 variant="outlined"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
+                error={errors.name ? true : false}
+                helperText={errors.name}
               />
             </Grid>
             <Grid item xs={12}>
@@ -89,6 +111,8 @@ const RegisterScreen = () => {
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
+                error={errors.email ? true : false}
+                helperText={errors.email}
               />
             </Grid>
             <Grid item xs={12}>
@@ -99,6 +123,8 @@ const RegisterScreen = () => {
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
+                error={errors.password ? true : false}
+                helperText={errors.password}
               />
             </Grid>
             <Grid item xs={12}>
@@ -109,6 +135,8 @@ const RegisterScreen = () => {
                 type="password"
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
+                error={errors.confirmPassword ? true : false}
+                helperText={errors.confirmPassword}
               />
             </Grid>
           </Grid>
@@ -125,7 +153,7 @@ const RegisterScreen = () => {
             }}
             disabled={isLoading}
           >
-            {isLoading ? <CircularProgress size={24} /> : "Register"}
+            REGISTER
           </Button>
         </form>
 

@@ -11,6 +11,7 @@ import { toast } from "react-toastify";
 const LoginScreen = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [errors, setErrors] = useState({});
 
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -29,8 +30,31 @@ const LoginScreen = () => {
     }
   }, [userInfo, redirect, navigate]);
 
+  const validateForm = () => {
+    const newErrors = {};
+
+    if (!email.trim()) {
+      newErrors.email = "Email is required";
+    } else if (!/\S+@\S+\.\S+/.test(email)) {
+      newErrors.email = "Invalid email address";
+    }
+
+    if (!password.trim()) {
+      newErrors.password = "Password is required";
+    }
+
+    setErrors(newErrors);
+
+    return Object.keys(newErrors).length === 0;
+  };
+
   const submitHandler = async (e) => {
     e.preventDefault();
+
+    if (!validateForm()) {
+      return;
+    }
+
     try {
       const res = await login({ email, password }).unwrap();
       dispatch(setCredentials({ ...res }));
@@ -66,6 +90,8 @@ const LoginScreen = () => {
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
+                error={errors.email ? true : false}
+                helperText={errors.email}
               />
             </Grid>
             <Grid item xs={12}>
@@ -76,6 +102,8 @@ const LoginScreen = () => {
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
+                error={errors.password ? true : false}
+                helperText={errors.password}
               />
             </Grid>
           </Grid>

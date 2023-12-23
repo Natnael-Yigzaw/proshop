@@ -59,7 +59,7 @@ const UserEditScreen = () => {
         Go Back
       </Link>
       <FormContainer>
-        <h2>Edit User</h2>
+        <h4>Edit User</h4>
 
         {loadingUpdate && <Loader />}
         {isLoading ? (
@@ -100,7 +100,11 @@ const UserEditScreen = () => {
             <Button
               type="submit"
               variant="primary"
-              style={{ marginTop: "1rem" }}
+              style={{
+                marginTop: "1rem",
+                backgroundColor: "#D84315",
+                border: "none",
+              }}
             >
               Update
             </Button>

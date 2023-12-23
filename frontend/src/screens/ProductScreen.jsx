@@ -33,6 +33,7 @@ const ProductScreen = () => {
   const [rating, setRating] = useState(0);
   const [comment, setComment] = useState("");
   const [activeTab, setActiveTab] = useState("description");
+  const [errors, setErrors] = useState({});
 
   const {
     data: product,
@@ -51,8 +52,28 @@ const ProductScreen = () => {
     navigate("/cart");
   };
 
+  const validateReviewForm = () => {
+    const errors = {};
+
+    if (!rating) {
+      errors.rating = "Rating is required";
+    }
+
+    if (!comment.trim()) {
+      errors.comment = "Comment is required";
+    }
+
+    setErrors(errors);
+
+    return Object.keys(errors).length === 0;
+  };
+
   const submitHandler = async (e) => {
     e.preventDefault();
+
+    if (!validateReviewForm()) {
+      return;
+    }
 
     try {
       await createReview({
@@ -217,6 +238,7 @@ const ProductScreen = () => {
                               onChange={(e) =>
                                 setRating(Number(e.target.value))
                               }
+                              isInvalid={errors.rating}
                             >
                               <option value="">Select...</option>
                               <option value="1">1 - Poor</option>
@@ -225,6 +247,9 @@ const ProductScreen = () => {
                               <option value="4">4 - Very good</option>
                               <option value="5">5 - Excellent</option>
                             </Form.Control>
+                            <Form.Control.Feedback type="invalid">
+                              {errors.rating}
+                            </Form.Control.Feedback>
                           </Form.Group>
                           <Form.Group controlId="comment">
                             <Form.Label>Comment</Form.Label>
@@ -234,7 +259,11 @@ const ProductScreen = () => {
                               rows="3"
                               value={comment}
                               onChange={(e) => setComment(e.target.value)}
+                              isInvalid={errors.comment}
                             ></Form.Control>
+                            <Form.Control.Feedback type="invalid">
+                              {errors.comment}
+                            </Form.Control.Feedback>
                           </Form.Group>
                           <Button
                             type="submit"
