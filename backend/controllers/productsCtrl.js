@@ -5,7 +5,7 @@ import asyncHandler from "express-async-handler";
 // @route GET /api/products
 // @access Public
 const getProducts = asyncHandler(async (req, res) => {
-  const pageSize = 8;
+  const pageSize = process.env.PAGINATION_LIMIT;
   const page = Number(req.query.pageNumber);
 
   const keyword = req.query.keyword
