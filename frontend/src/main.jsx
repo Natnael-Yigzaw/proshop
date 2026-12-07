@@ -14,7 +14,6 @@ import store from "./store.js";
 import "./assets/styles/bootstrap.custom.css";
 import "./assets/styles/index.css";
 import App from "./App";
-import reportWebVitals from "./reportWebVitals";
 import AdminRoute from "./components/AdminRoute.jsx";
 import PrivateRoute from "./components/PrivateRoute.jsx";
 import HomeScreen from "./screens/HomeScreen";
@@ -83,4 +82,3 @@ root.render(
     </HelmetProvider>
   </React.StrictMode>
 );
-reportWebVitals();
