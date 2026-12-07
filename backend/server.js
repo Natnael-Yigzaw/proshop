@@ -1,5 +1,6 @@
 import path from "path";
 import express from "express";
+import helmet from "helmet";
 import dotenv from "dotenv";
 import dbConnection from "./config/db.js";
 import productRoutes from "./routes/productsRoute.js";
@@ -16,6 +17,18 @@ dotenv.config();
 dbConnection();
 
 const app = express();
+
+// Security headers: prevent clickjacking / UI redressing
+app.use(
+  helmet({
+    frameguard: { action: "deny" },
+    contentSecurityPolicy: false,
+  })
+);
+app.use((req, res, next) => {
+  res.setHeader("Content-Security-Policy", "frame-ancestors 'none'");
+  next();
+});
 
 // Middleware to parse incoming JSON data
 app.use(express.json());
@@ -41,7 +54,7 @@ app.use("/uploads", express.static(path.join(_dirname, "/uploads")));
 if (process.env.NODE_ENV === "production") {
   app.use(express.static(path.join(_dirname + "/frontend/build")));
 
-  app.get("*", (req, res) => {
+  app.get("/{*splat}", (req, res) => {
     res.sendFile(path.resolve(_dirname, "frontend", "build", "index.html"));
   });
 }
